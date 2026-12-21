@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cannon46 Hardware | Hardware, glass and mirrors in Kawangware</title>
+<meta name="description" content="Cannon46 Hardware, next to Tembo Club in Kawangware. See prices for hardware, glass and mirrors, and message us on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a href="#" class="brand"><img src="logo.png" alt="Cannon46 Hardware" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'Cannon46 Hardware'}))"></a>
+  <span id="openBadge" class="badge" aria-live="polite"></span>
+  <button class="btn cartbtn" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+  <a class="btn wa small" id="waTop" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<section class="hero">
+  <svg class="gear g1" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" stroke-dasharray="19 13"/><circle cx="100" cy="100" r="40" class="thin"/></svg>
+  <svg class="gear g2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="78" stroke-dasharray="19 13"/><circle cx="100" cy="100" r="40" class="thin"/></svg>
+  <div class="wrap">
+    <h1>Hardware, glass and mirrors in Kawangware.</h1>
+    <p>Search what you need, see the price, then message us to confirm.</p>
+    <form class="search" role="search" onsubmit="return false">
+      <label for="q" class="sr">Search items</label>
+      <input id="q" type="search" placeholder="Try: cement, nails, mirror, padlock" autocomplete="off">
+    </form>
+  </div>
+</section>
+
+<main class="wrap" id="shop">
+  <div class="bar">
+    <div id="chips" class="chips" role="group" aria-label="Categories"></div>
+    <label class="sort">Sort
+      <select id="sort">
+        <option value="new">Newest</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="az">Name A to Z</option>
+      </select>
+    </label>
+  </div>
+  <p id="count" class="count" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty" hidden>
+    <p><b>No match found.</b> Check the spelling, or ask us. We may have it even if it is not listed.</p>
+    <a class="btn wa" id="waEmpty" target="_blank" rel="noopener">Ask on WhatsApp</a>
+  </div>
+</main>
+
+<section class="services wrap">
+  <h2>Services</h2>
+  <dl>
+    <div><dt>Glass cutting</dt><dd>Send us the size and thickness. We cut it to fit.</dd><a id="svc1" target="_blank" rel="noopener">Get a quote</a></div>
+    <div><dt>Custom mirrors</dt><dd>Made to your measurements for homes, salons and shops.</dd><a id="svc2" target="_blank" rel="noopener">Get a quote</a></div>
+    <div><dt>Delivery</dt><dd>We deliver. The charge depends on the distance, so send us your location.</dd><a id="svc3" target="_blank" rel="noopener">Ask for a price</a></div>
+  </dl>
+</section>
+
+<section class="visit">
+  <div class="wrap two">
+    <div>
+      <h2>Visit the shop</h2>
+      <p>Cannon46 Hardware<br>Next to Tembo Club, Kawangware, Nairobi</p>
+      <p>Monday to Saturday, 9:00 am to 6:00 pm<br>Closed on Sundays</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="tel:+254746306159">Call 0746 306 159</a>
+      <a class="btn wa" id="waVisit" target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Cannon46+Hardware+Kawangware">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Cannon46 Hardware, Kawangware. Prices are in Kenya shillings and may change, so confirm with us before you come.</div></footer>
+
+<a class="float" id="waFloat" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+<dialog id="detail">
+  <button class="close" id="closeD" aria-label="Close">Close</button>
+  <div id="detailBody"></div>
+</dialog>
+
+<dialog id="cartD">
+  <button class="close" id="closeC">Close</button>
+  <div class="cartin">
+    <h2>Your cart</h2>
+    <div id="cartLines"></div>
+    <div id="cartFoot" hidden>
+      <p class="total">Total <b id="cartTotal"></b></p>
+      <p class="note">Delivery is not included. We confirm availability and any delivery charge with you on WhatsApp.</p>
+      <label class="fld">Your name <input id="cName" autocomplete="name"></label>
+      <fieldset class="fld"><legend>How will you get it?</legend>
+        <label class="opt"><input type="radio" name="mode" value="Pick up" checked> Pick up at the shop</label>
+        <label class="opt"><input type="radio" name="mode" value="Delivery"> Delivery</label>
+      </fieldset>
+      <label class="fld" id="locRow" hidden>Delivery location <input id="cLoc" placeholder="Estate, street or landmark"></label>
+      <p id="cartMsg" class="err" role="alert"></p>
+      <button class="btn wa full" id="sendOrder">Send order on WhatsApp</button>
+      <button class="linkbtn" id="clearCart">Clear cart</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
